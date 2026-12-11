@@ -1,0 +1,22 @@
+# Mirrors the real config: /a is listed (expect no PR), /b is not (expect a security PR), /c has no manifest
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories:
+      - /a
+    schedule:
+      interval: monthly
+    ignore:
+      - dependency-name: "*"
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: uv
+    directories:
+      - /c
+    schedule:
+      interval: monthly
+    ignore:
+      - dependency-name: "*"
+    cooldown:
+      default-days: 7
