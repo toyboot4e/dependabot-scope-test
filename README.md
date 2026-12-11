@@ -2,11 +2,11 @@
 
 Checks how a `.github/dependabot.yml` entry with `ignore: dependency-name: "*"` scopes Dependabot security-update PRs.
 
-| Directory | In `dependabot.yml` | Expected |
-| --- | --- | --- |
-| `a/` | npm, `ignore: "*"` | alert, no PR |
-| `b/` | not listed | alert and a security PR |
-| `c/` | uv, no manifest | no effect on `a/` or `b/` |
+| Directory | In `dependabot.yml` | Expected                  |
+|-----------|---------------------|---------------------------|
+| `a/`      | npm, `ignore: "*"`  | alert, no PR              |
+| `b/`      | not listed          | alert and a security PR   |
+| `c/`      | uv, no manifest     | no effect on `a/` or `b/` |
 
 `a/` and `b/` both pin `lodash@4.17.20` (CVE-2021-23337, fixed in 4.17.21).
 
